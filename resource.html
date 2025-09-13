@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resources - Neighbourhood Energy Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  
+  <nav class="navbar">
+    <h1>Neighbourhood Energy Tracker</h1>
+    <div class="nav-links">
+      <a href="index.html">Dashboard</a>
+      <a href="resources.html" class="active">Resources</a>
+    </div>
+  </nav>
+
+  
+   <div class="container">
+    <h1>💧 Greywater Reservoir & Distribution Calculator</h1>
+
+    <div class="input-group">
+      <label>Number of Houses (N)</label>
+      <input type="number" id="houses" value="10">
+    </div>
+
+    <div class="input-group">
+      <label>Greywater per House (G) L/day</label>
+      <input type="number" id="greywater" value="100">
+    </div>
+
+    <div class="input-group">
+      <label>Target Supply per House (S) L/day</label>
+      <input type="number" id="supply" value="80">
+    </div>
+
+    <div class="input-group">
+      <label>Days of Storage (D)</label>
+      <input type="number" id="days" value="2">
+    </div>
+
+    <div class="input-group">
+      <label>Reuse Efficiency (%)</label>
+      <input type="number" id="efficiency" value="90">
+    </div>
+
+    <div class="input-group">
+      <label>Supply Window per Day (H) hours</label>
+      <input type="number" id="hours" value="4">
+    </div>
+
+    <div class="input-group">
+      <label>Safety Factor</label>
+      <input type="number" id="sf" value="1.15" step="0.01">
+    </div>
+
+    <div class="buttons">
+      <button onclick="calculate()">Calculate</button>
+      <button onclick="resetForm()">Reset</button>
+    </div>
+
+    <div id="results" class="results" style="display:none;">
+      <h2>📊 Results</h2>
+      <p>Collected Greywater per Day: <span id="collected"></span></p>
+      <p>Usable Water per Day: <span id="usable"></span></p>
+      <p>Reservoir Capacity Required: <span id="reservoir"></span></p>
+      <p>Total Daily Supply Required: <span id="totalSupply"></span></p>
+      <p>Pump Flow Needed: <span id="pumpFlow"></span></p>
+      <p>Per-House Flow: <span id="perHouseFlow"></span></p>
+      <p>Streetlights Powered (10hr, 60W each): <span id="streetLights"></span></p>
+    </div>
+  </div>
+
+</body>
+</html>
